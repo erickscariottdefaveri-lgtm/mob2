@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#101418"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bodycam FPS"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <title>Armas Realistas</title>
 <meta name="claude:search" content="FPS mobile com armas realistas em Three.js: M4A1, Glock 17, Remington 870 e M24, com animações, clarão, fumaça, cápsulas, som por arma e luneta. Joystick virtual, mira, recarga e inspeção.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -611,7 +612,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  $('am').innerHTML=w.n+' · '+w.kg.toFixed(1)+' kg<br><span style="font-size:24px">'+w.am+'</span> / '+w.rs+(reload?'<br>RECARREGANDO…':'')+'<br><span style="font-size:11px;opacity:.85">CARGA '+wLoad().toFixed(1)+' kg'+(enc>0?' · -'+Math.round(enc*WT.SPD*100)+'% vel.':'')+'</span>';
  if(E.length||DMA||shDirty){R.shadowMap.needsUpdate=true;shDirty=0}if(zm)scopeRender();fk+=((ads?.3:1)-fk)*Math.min(1,dt*8);ppM.uniforms.fish.value=OPT.fish*fk;ppM.uniforms.time.value=t;const mbk=OPT.mb&&PR>=1;ppM.uniforms.blur.value.set(mbk?bvx:0,mbk?bvy:0);const on3=tpv&&!ads,eye=C.position.clone();vm.visible=true;aimPoint();const vmd=new THREE.Vector3(),ug=w.g.userData;if(on3){C.position.copy(tpCam());vmd.copy(C.position).sub(eye).applyQuaternion(C.quaternion.clone().invert()).sub(TPO);vm.position.sub(vmd);C.updateMatrixWorld(true);tpIK()}if(ug.lh)ug.lh.visible=false;if(ug.rh)ug.rh.visible=false;aimDot();R.setRenderTarget(null);R.render(S,C);C.position.copy(eye);if(on3)vm.position.add(vmd)}
 const lose=()=>{firing=0;fp=-1;stick=look=null;mx=my=0;keys={};$('st').style.display=$('kn').style.display='none'};addEventListener('visibilitychange',()=>{if(document.hidden){lose();if(AC)AC.suspend()}else{last=performance.now();if(AC)AC.resume()}});addEventListener('blur',lose);R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();flash('Gráficos perdidos: recuperando…')});R.domElement.addEventListener('webglcontextrestored',()=>{shDirty=1;flash('Gráficos recuperados')});
-addEventListener('keydown',e=>{if(e.code!='F11')return;e.preventDefault();if(e.repeat)return;const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){const x=(d.exitFullscreen||d.webkitExitFullscreen).call(d);x&&x.catch&&x.catch(()=>{})}else{const x=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);x&&x.catch&&x.catch(()=>{})}}catch(_){}});
-['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{dispatchEvent(new Event('resize'));setTimeout(()=>dispatchEvent(new Event('resize')),150)}));
-loop(last);
-</script></body></html>
+// instalar como app (PWA): precisa de https ou localhost
+{const ib=document.createElement('button'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!window.MSStream,inst=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;let dip=null;
+ib.textContent='⬇ Baixar app';ib.hidden=true;ib.style.cssText='position:fixed;top:46px;left:50%;transform:translateX(-50%);z-index:60;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(20,24,28,.75);color:#fff;font:600 12px system-ui,sans-serif;opacity:.85';
+ib.addEventListener('pointerdown',e=>e.stopPropagation
