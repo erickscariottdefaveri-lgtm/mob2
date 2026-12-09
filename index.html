@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Armas Realistas · 3P</title>
+<script>
+(function(){const E=[];let fr=0,px='-';const raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=f=>raf(t=>{try{f(t)}catch(e){E.push('laço: '+(e&&e.message));throw e}finally{fr++;if(fr==90){try{const g=R.getContext(),w=g.drawingBufferWidth,h=g.drawingBufferHeight,a=new Uint8Array(4),o=[];for(const[x,y]of[[.5,.5],[.2,.3],[.8,.7]]){g.readPixels(w*x|0,h*y|0,1,1,g.RGBA,g.UNSIGNED_BYTE,a);o.push(a[0]+','+a[1]+','+a[2])}px=o.join(' | ')}catch(e){px='n/d'}}}});
+addEventListener('error',e=>{E.push(e.target&&e.target.src?'falha ao carregar '+e.target.src:e.message+' (linha '+e.lineno+')')},true);
+setTimeout(()=>{const ok=typeof THREE!='undefined',c=document.createElement('canvas'),gl=c.getContext('webgl2')?'WebGL2':c.getContext('webgl')?'WebGL1':'SEM WebGL',black=px!='-'&&px!='n/d'&&px.split('|').every(v=>v.trim()=='0,0,0'),bad=!ok||fr<30||E.length||black;
+const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;top:6px;z-index:99999;background:rgba(0,0,0,.8);color:'+(bad?'#f88':'#8f8')+';font:11px monospace;padding:5px 7px;border-radius:5px;white-space:pre-wrap;pointer-events:none;max-width:92vw';
+d.textContent='diag v9 | THREE: '+(ok?'ok r'+THREE.REVISION:'NAO CARREGOU')+' | '+gl+' | quadros: '+fr+' | pixels: '+px+' | '+location.protocol+(E.length?'\nERROS:\n'+E.slice(0,4).join('\n'):'');
+document.body.appendChild(d);setTimeout(()=>d.remove(),bad?60000:15000)},4000)})();
+</script>
+
+<title>Armas Realistas · 3P v9</title>
 <meta name="claude:search" content="FPS mobile com armas realistas em Three.js: M4A1, Glock 17, Remington 870 e M24, com animações, clarão, fumaça, cápsulas, som por arma e luneta. Joystick virtual, mira, recarga e inspeção.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -619,8 +629,4 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  for(const p of PS)if(p.l>0){p.l-=dt;const k=1-p.l/p.m;p.s.position.addScaledVector(p.v,dt);p.v.y-=p.g*dt;p.s.scale.setScalar(p.a+(p.b-p.a)*k);p.s.material.opacity=p.o*(1-k);if(p.l<=0)p.s.visible=false}
  for(const s of SH)if(s.l>0){s.l-=dt;s.v.y-=9.8*dt;s.m.position.addScaledVector(s.v,dt);s.m.rotation.x+=dt*18;s.m.rotation.z+=dt*9;const sp=s.m.position;for(const b of bx){if(b.h&&sp.y<b.h&&Math.abs(sp.x-b.x)<b.hx&&Math.abs(sp.z-b.z)<b.hz){const ex=b.hx-Math.abs(sp.x-b.x),ez=b.hz-Math.abs(sp.z-b.z);if(ex<ez){sp.x=b.x+Math.sign(sp.x-b.x||1)*b.hx;s.v.x*=-.4}else{sp.z=b.z+Math.sign(sp.z-b.z||1)*b.hz;s.v.z*=-.4}}}if(sp.y<.02){sp.y=.02;if(Math.abs(s.v.y)>1.2&&s.b<2){s.b++;th(4200,3000,.12,.07,node(sp),'triangle')}s.v.y*=-.35;s.v.x*=.6;s.v.z*=.6}if(s.l<=0)s.m.visible=false}
  for(const d of DU){d.position.addScaledVector(d.userData.v,dt);if(Math.abs(d.position.x-C.position.x)>8||Math.abs(d.position.z-C.position.z)>8||d.position.y>4.5||d.position.y<.2)d.position.set(C.position.x+(Math.random()-.5)*14,.3+Math.random()*3.5,C.position.z+(Math.random()-.5)*14)}
- dmUpdate(dt);const bs_=Math.floor(bob/Math.PI);if(bs_!=lbs){lbs=bs_;if(Math.hypot(mx,my)>.2)nz(.06,250+Math.random()*120,1.2,run?.22:.14,MS)}const bl=zm?'ZOOM '+ZL[zi]+'x':'INSPEC.';if(bl!=bl0){bl0=bl;$('bi').textContent=$('pkf').textContent=bl}const ts=t|0;if(ts!=lt){lt=ts;const p2=n=>('0'+n).slice(-2);$('rc').innerHTML='<span style="color:#e33">●</span> REC '+p2(ts/3600|0)+':'+p2(ts/60%60|0)+':'+p2(ts%60)}
- lis();{const o=ads?'.35':'1';if(o!=cr0){cr0=o;$('cr').style.opacity=o}}const dm=$('dm');dm.style.opacity=Math.max(0,dm.style.opacity-dt*1.5);if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').style.opacity=0}
- $('hp').innerHTML='❤ '+Math.max(0,Math.ceil(hp))+'<div style="width:120px;height:7px;background:#0008;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:'+Math.max(0,hp)+'%;background:'+(hp>35?'#6fcf5a':'#e0443a')+'"></div></div>';$('ks').textContent='Abates: '+kills;
- $('am').innerHTML=w.n+' · '+w.kg.toFixed(1)+' kg<br><span style="font-size:24px">'+w.am+'</span> / '+w.rs+(reload?'<br>RECARREGANDO…':'')+'<br><span style="font-size:11px;opacity:.85">CARGA '+wLoad().toFixed(1)+' kg'+(enc>0?' · -'+Math.round(enc*WT.SPD*100)+'% vel.':'')+'</span>';
- if(E.length||DMA||shDirty){R.shadowMap.needsUpdate=true;shDirty=0}if(zm)scopeRender();fk+=((ads?.3:1)-fk)*Math.min(1,dt*8);ppM.uniforms.fish.value=OPT.fish*fk;ppM.uniforms.time.value=t;const mbk=OPT.mb&&PR>=1;ppM.uniforms.blur.value.set(mbk?bvx:0,mbk?bvy:0);const on3=tpv&&!ads,eye=C.position.clone();vm.visible=true;aimPoint();const vmd=new THREE.Vector3(),ug=w.g.userData;if(on3){C.position.copy(tpCam());vmd.copy(C.position).sub(eye).applyQuaternion(C.qua
+ dmUpdate(dt);const bs_=Math.floor(bob/Math.PI);if(bs_!=lbs){lbs=bs_;if(Math.hypot(mx,my)>.2)nz(.06,250+Math.random()*120,1.2,run?.22:.14,MS)}const bl=zm?'ZOOM '+ZL[zi]+'x':'INSPEC.';if(bl!=bl0){bl
