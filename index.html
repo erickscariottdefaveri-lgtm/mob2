@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <script>
-(function(){const E=[];let fr=0,px='-';const raf=window.requestAnimationFrame.bind(window);
+(function(){const E=[];let fr=0,px='-',t0=performance.now();const raf=window.requestAnimationFrame.bind(window);
 window.requestAnimationFrame=f=>raf(t=>{try{f(t)}catch(e){E.push('laço: '+(e&&e.message));throw e}finally{fr++;if(fr==90){try{const g=R.getContext(),w=g.drawingBufferWidth,h=g.drawingBufferHeight,a=new Uint8Array(4),o=[];for(const[x,y]of[[.5,.5],[.2,.3],[.8,.7]]){g.readPixels(w*x|0,h*y|0,1,1,g.RGBA,g.UNSIGNED_BYTE,a);o.push(a[0]+','+a[1]+','+a[2])}px=o.join(' | ')}catch(e){px='n/d'}}}});
 addEventListener('error',e=>{E.push(e.target&&e.target.src?'falha ao carregar '+e.target.src:e.message+' (linha '+e.lineno+')')},true);
-setTimeout(()=>{const ok=typeof THREE!='undefined',c=document.createElement('canvas'),gl=c.getContext('webgl2')?'WebGL2':c.getContext('webgl')?'WebGL1':'SEM WebGL',black=px!='-'&&px!='n/d'&&px.split('|').every(v=>v.trim()=='0,0,0'),bad=!ok||fr<30||E.length||black;
-const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;top:6px;z-index:99999;background:rgba(0,0,0,.8);color:'+(bad?'#f88':'#8f8')+';font:11px monospace;padding:5px 7px;border-radius:5px;white-space:pre-wrap;pointer-events:none;max-width:92vw';
-d.textContent='diag v11 | THREE: '+(ok?'ok r'+THREE.REVISION:'NAO CARREGOU')+' | '+gl+' | quadros: '+fr+' | pixels: '+px+' | '+location.protocol+(E.length?'\nERROS:\n'+E.slice(0,4).join('\n'):'');
-document.body.appendChild(d);setTimeout(()=>d.remove(),bad?60000:15000)},4000)})();
+const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;top:6px;z-index:99999;background:rgba(0,0,0,.8);color:#ff8;font:11px monospace;padding:5px 7px;border-radius:5px;white-space:pre-wrap;pointer-events:none;max-width:92vw';
+const up=()=>{const ok=typeof THREE!='undefined',c=document.createElement('canvas'),gl=c.getContext('webgl2')?'WebGL2':c.getContext('webgl')?'WebGL1':'SEM WebGL';
+d.textContent='diag v12 | THREE: '+(ok?'r'+THREE.REVISION:'NAO CARREGOU')+' | '+gl+' | etapa: '+(window.__m||0)+'/5'+(window.__le?' | laco: '+window.__le:'')+' | quadros: '+fr+' | pixels: '+px+' | oculto: '+document.hidden+' | '+((performance.now()-t0)/1000|0)+'s'+(E.length?'\nERROS:\n'+E.slice(0,4).join('\n'):'')};
+document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(d);up();const iv=setInterval(up,500);setTimeout(()=>{clearInterval(iv);if(fr>60&&!E.length)d.remove()},120000)})})();
 </script>
 
-<title>Armas Realistas · 3P v11</title>
+<title>Armas Realistas · 3P v12</title>
 <meta name="claude:search" content="FPS mobile com armas realistas em Three.js: M4A1, Glock 17, Remington 870 e M24, com animações, clarão, fumaça, cápsulas, som por arma e luneta. Joystick virtual, mira, recarga e inspeção.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -3497,8 +3497,4 @@ body.pc #pk{display:block;position:fixed;left:max(14px,env(safe-area-inset-left)
 						// we need to get max of absolute components because target weight is [-1,1]
 						vector.setX( Math.max( Math.abs( min[ 0 ] ), Math.abs( max[ 0 ] ) ) );
 						vector.setY( Math.max( Math.abs( min[ 1 ] ), Math.abs( max[ 1 ] ) ) );
-						vector.setZ( Math.max( Math.abs( min[ 2 ] ), Math.abs( max[ 2 ] ) ) );
-
-						if ( accessor.normalized ) {
-
-							const boxScale = getNormalizedCompon
+						vector.setZ( Math.ma
