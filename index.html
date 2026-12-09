@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#101418"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bodycam FPS"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
-<title>Armas Realistas</title>
+<title>Armas Realistas · v8</title>
 <meta name="claude:search" content="FPS mobile com armas realistas em Three.js: M4A1, Glock 17, Remington 870 e M24, com animações, clarão, fumaça, cápsulas, som por arma e luneta. Joystick virtual, mira, recarga e inspeção.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -39,6 +39,7 @@ body.pc #pk{display:block;position:fixed;left:max(14px,env(safe-area-inset-left)
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
 <script>
+window.addEventListener('error',e=>{let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#300;color:#fff;font:12px monospace;padding:8px;border-radius:6px;white-space:pre-wrap;pointer-events:none';document.body.appendChild(d)}const x=e.target&&e.target.src;d.textContent='ERRO: '+(x?'falha ao carregar '+x:e.message+' (linha '+e.lineno+')')},true);
 const $=id=>document.getElementById(id),NPC=0,PATH={models:'models/',textures:'textures/',audio:'audio/',anim:'animations/',env:'environment/'}; // NPC=6 devolve os inimigos
 const LOW=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||innerWidth<800;
 let PR=Math.min(devicePixelRatio,LOW?1.5:2);
@@ -587,7 +588,8 @@ function jump(){if(jy==0&&jv==0)jv=3.2*(1-WT.JMP*wEnc())}
 addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();jump()}if(e.code=='KeyC')crouchT=crouchT?0:1});
 addEventListener('pointerdown',e=>{if(pc)return;const n=performance.now();if(e.clientX<innerWidth*.4){if(n-ltL<300)crouchT=crouchT?0:1;ltL=n}else{if(n-ltR<300)jump();ltR=n}});
 let last=performance.now(),fc=0,ft=0;
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;const w=WP[cw];
+function loop(now){requestAnimationFrame(loop);try{loop2(now)}catch(e){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#300;color:#fff;font:12px monospace;padding:8px;border-radius:6px;white-space:pre-wrap;pointer-events:none';document.body.appendChild(d)}d.textContent='ERRO: '+(e&&e.message);try{R.setRenderTarget(null);R.render(S,C)}catch(_){}}}
+function loop2(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;const w=WP[cw];
  fc++;ft+=dt;if(ft>3){if(fc/ft<38&&PR>.75){PR-=.25;R.setPixelRatio(PR);R.setSize(innerWidth,innerHeight);ppSize()}fc=ft=0}
  run=(pc?(keys.ShiftLeft||keys.ShiftRight)&&Math.hypot(mx,my)>.5:Math.hypot(mx,my)>.9)&&!ads&&!firing&&!reload&&!crouchT;const ac_=Math.min(1,dt*(mx||my?6:9));smx+=(mx-smx)*ac_;smy+=(my-smy)*ac_;{const dy_=yaw-lyw,yv=dy_/Math.max(dt,.001);rl+=(Math.max(-.05,Math.min(.05,yv*.012))-rl)*Math.min(1,dt*6);bvx+=(Math.max(-.02,Math.min(.02,dy_/(C.fov*.0175*C.aspect)*.5))-bvx)*.5;bvy+=(Math.max(-.02,Math.min(.02,-(pitch-lpt)/(C.fov*.0175)*.5))-bvy)*.5;lyw=yaw;lpt=pitch}
  pitch=Math.max(-1.4,Math.min(1.4,pitch));const zm=animVM(dt,w);if(w.g.userData.mx)w.g.userData.mx.update(dt);shk*=Math.pow(.001,dt);
@@ -611,8 +613,4 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  $('hp').innerHTML='❤ '+Math.max(0,Math.ceil(hp))+'<div style="width:120px;height:7px;background:#0008;border-radius:4px;overflow:hidden;margin-top:4px"><div style="height:100%;width:'+Math.max(0,hp)+'%;background:'+(hp>35?'#6fcf5a':'#e0443a')+'"></div></div>';$('ks').textContent='Abates: '+kills;
  $('am').innerHTML=w.n+' · '+w.kg.toFixed(1)+' kg<br><span style="font-size:24px">'+w.am+'</span> / '+w.rs+(reload?'<br>RECARREGANDO…':'')+'<br><span style="font-size:11px;opacity:.85">CARGA '+wLoad().toFixed(1)+' kg'+(enc>0?' · -'+Math.round(enc*WT.SPD*100)+'% vel.':'')+'</span>';
  if(E.length||DMA||shDirty){R.shadowMap.needsUpdate=true;shDirty=0}if(zm)scopeRender();fk+=((ads?.3:1)-fk)*Math.min(1,dt*8);ppM.uniforms.fish.value=OPT.fish*fk;ppM.uniforms.time.value=t;const mbk=OPT.mb&&PR>=1;ppM.uniforms.blur.value.set(mbk?bvx:0,mbk?bvy:0);const on3=tpv&&!ads,eye=C.position.clone();vm.visible=true;aimPoint();const vmd=new THREE.Vector3(),ug=w.g.userData;if(on3){C.position.copy(tpCam());vmd.copy(C.position).sub(eye).applyQuaternion(C.quaternion.clone().invert()).sub(TPO);vm.position.sub(vmd);C.updateMatrixWorld(true);tpIK()}if(ug.lh)ug.lh.visible=false;if(ug.rh)ug.rh.visible=false;aimDot();R.setRenderTarget(null);R.render(S,C);C.position.copy(eye);if(on3)vm.position.add(vmd)}
-const lose=()=>{firing=0;fp=-1;stick=look=null;mx=my=0;keys={};$('st').style.display=$('kn').style.display='none'};addEventListener('visibilitychange',()=>{if(document.hidden){lose();if(AC)AC.suspend()}else{last=performance.now();if(AC)AC.resume()}});addEventListener('blur',lose);R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();flash('Gráficos perdidos: recuperando…')});R.domElement.addEventListener('webglcontextrestored',()=>{shDirty=1;flash('Gráficos recuperados')});
-// instalar como app (PWA): precisa de https ou localhost
-{const ib=document.createElement('button'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!window.MSStream,inst=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;let dip=null;
-ib.textContent='⬇ Baixar app';ib.hidden=true;ib.style.cssText='position:fixed;top:46px;left:50%;transform:translateX(-50%);z-index:60;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(20,24,28,.75);color:#fff;font:600 12px system-ui,sans-serif;opacity:.85';
-ib.addEventListener('pointerdown',e=>e.stopPropagation
+const lose=()=>{firing=0;fp=-1;stick=look=null;mx=my=0;keys={};$('st').style.display=$('kn').style.display='none'};addEventListener('visibilitychange',()=>{if(document.hidden){lose();if(AC)AC.suspend()}else{last=performance
